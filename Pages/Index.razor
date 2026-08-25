@@ -42,7 +42,7 @@
             {
               <div class="cart-item">
                   <button type="button" @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item" aria-label="Remove item">x</button>
-                  <div class="title">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
+                  <div class="title" @onclick="@(() => OrderState.ShowEditConfiguredPizzaDialog(configuredPizza))">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
                   @if (configuredPizza.Toppings != null && configuredPizza.Toppings.Count > 0)
                   {
                       <ul>

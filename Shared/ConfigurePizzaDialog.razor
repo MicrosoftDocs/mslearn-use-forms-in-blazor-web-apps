@@ -1,4 +1,5 @@
 @inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
 
 <div class="dialog-container">
     <div class="dialog">
@@ -13,6 +14,26 @@
                 <span class="size-label">
                     @(Pizza.Size)" (£@(Pizza.GetFormattedTotalPrice()))
                 </span>
+            </div>
+            <div>
+                <label>Toppings:</label>
+                <div class="toppings">
+                    @if (availableToppings == null)
+                    {
+                        <em>Loading toppings...</em>
+                    }
+                    else
+                    {
+                        @foreach (var topping in availableToppings)
+                        {
+                            var selected = Pizza.Toppings?.Exists(pt => pt.ToppingId == topping.Id) ?? false;
+                            <label class="topping">
+                                <input type="checkbox" checked="@selected" @onchange="(e => ToggleTopping(topping, (ChangeEventArgs)e))" /> @topping.Name
+                                <span class="topping-price">@topping.GetFormattedPrice()</span>
+                            </label>
+                        }
+                    }
+                </div>
             </div>
         </form>
 
@@ -31,5 +52,36 @@
     [Parameter] public Pizza Pizza { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }
     [Parameter] public EventCallback OnConfirm { get; set; }
+
+    List<Topping> availableToppings;
+
+    protected override async Task OnInitializedAsync()
+    {
+        availableToppings = await HttpClient.GetFromJsonAsync<List<Topping>>(NavigationManager.BaseUri + "toppings");
+        if (Pizza.Toppings == null) Pizza.Toppings = new List<PizzaTopping>();
+
+        foreach (var pt in Pizza.Toppings)
+        {
+            pt.Topping = availableToppings.Find(t => t.Id == pt.ToppingId);
+        }
+    }
+
+    void ToggleTopping(Topping topping, ChangeEventArgs e)
+    {
+        var isChecked = e.Value as bool? ?? (e.Value?.ToString() == "true");
+        if (isChecked)
+        {
+            if (Pizza.Toppings == null) Pizza.Toppings = new List<PizzaTopping>();
+            if (!Pizza.Toppings.Exists(pt => pt.ToppingId == topping.Id))
+            {
+                Pizza.Toppings.Add(new PizzaTopping { Topping = topping, ToppingId = topping.Id });
+            }
+        }
+        else
+        {
+            var toRemove = Pizza.Toppings.Find(pt => pt.ToppingId == topping.Id);
+            if (toRemove != null) Pizza.Toppings.Remove(toRemove);
+        }
+    }
 
 }

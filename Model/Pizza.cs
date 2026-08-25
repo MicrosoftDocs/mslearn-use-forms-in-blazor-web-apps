@@ -31,7 +31,18 @@ namespace BlazingPizza
 
         public decimal GetTotalPrice()
         {
-            return GetBasePrice(); 
+            var total = GetBasePrice();
+            if (Toppings != null)
+            {
+                foreach (var pt in Toppings)
+                {
+                    if (pt?.Topping != null)
+                    {
+                        total += pt.Topping.Price;
+                    }
+                }
+            }
+            return total;
         }
 
         public string GetFormattedTotalPrice()

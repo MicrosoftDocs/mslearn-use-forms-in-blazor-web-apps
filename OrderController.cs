@@ -43,6 +43,15 @@ namespace BlazingPizza
             {
                 pizza.SpecialId = pizza.Special.Id;
                 pizza.Special = null;
+
+                if (pizza.Toppings != null)
+                {
+                    foreach (var pt in pizza.Toppings)
+                    {
+                        pt.ToppingId = pt.Topping.Id;
+                        pt.Topping = null;
+                    }
+                }
             }
 
             _db.Orders.Attach(order);

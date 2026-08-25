@@ -10,13 +10,15 @@
     {
       @foreach (var special in specials)
       {
-          <li @onclick="@(() => OrderState.ShowConfigurePizzaDialog(special))" style="background-image: url('@special.ImageUrl')">
-          <div class="pizza-info">
-          <span class="title">@special.Name</span>
-          @special.Description
-          <span class="price">@special.GetFormattedBasePrice()</span>
-          </div>
-        </li>
+          <li>
+            <button type="button" class="pizza-card" @onclick="@(() => OrderState.ShowConfigurePizzaDialog(special))" style="background-image: url('@special.ImageUrl')">
+              <div class="pizza-info">
+                <span class="title">@special.Name</span>
+                @special.Description
+                <span class="price">@special.GetFormattedBasePrice()</span>
+              </div>
+            </button>
+          </li>
       }
     }
   </ul>
@@ -39,8 +41,17 @@
             @foreach (var configuredPizza in order.Pizzas)
             {
               <div class="cart-item">
-                  <a @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item">x</a>
-                  <div class="title">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
+                  <button type="button" @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item" aria-label="Remove item">x</button>
+                  <div class="title" @onclick="@(() => OrderState.ShowEditConfiguredPizzaDialog(configuredPizza))">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
+                  @if (configuredPizza.Toppings != null && configuredPizza.Toppings.Count > 0)
+                  {
+                      <ul>
+                          @foreach (var pt in configuredPizza.Toppings)
+                          {
+                              <li>@pt.Topping?.Name</li>
+                          }
+                      </ul>
+                  }
                   <div class="item-price">
                       @configuredPizza.GetFormattedTotalPrice()
                   </div>
@@ -56,9 +67,14 @@
     <div class="order-total @(order.Pizzas.Any() ? "" : "hidden")">
         Total:
         <span class="total-price">@order.GetFormattedTotalPrice()</span>
-        <a href="checkout" class="@(OrderState.Order.Pizzas.Count == 0 ? "btn btn-warning disabled" : "btn btn-warning")">
-            Order >
-        </a>
+        @if (OrderState.Order.Pizzas.Count == 0)
+        {
+            <button type="button" class="btn btn-warning disabled" disabled aria-disabled="true">Order &gt;</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-warning" @onclick="() => NavigationManager.NavigateTo("checkout")">Order &gt;</button>
+        }
     </div>
 </div>
 

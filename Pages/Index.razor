@@ -58,9 +58,14 @@
     <div class="order-total @(order.Pizzas.Any() ? "" : "hidden")">
         Total:
         <span class="total-price">@order.GetFormattedTotalPrice()</span>
-        <a href="checkout" class="@(OrderState.Order.Pizzas.Count == 0 ? "btn btn-warning disabled" : "btn btn-warning")" aria-disabled="@(OrderState.Order.Pizzas.Count == 0 ? "true" : "false")" tabindex="@(OrderState.Order.Pizzas.Count == 0 ? -1 : 0)">
-            Order >
-        </a>
+        @if (OrderState.Order.Pizzas.Count == 0)
+        {
+            <button type="button" class="btn btn-warning disabled" disabled aria-disabled="true">Order &gt;</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-warning" @onclick="() => NavigationManager.NavigateTo("checkout")">Order &gt;</button>
+        }
     </div>
 </div>
 

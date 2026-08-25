@@ -380,7 +380,7 @@ form {
     z-index: 2000;
     align-self: center;
     margin: auto;
-    width: 700px;
+    width: min(700px, 95%);
     max-height: calc(100% - 3rem);
     animation: dialog-entry 0.4s;
     animation-timing-function: cubic-bezier(0.075, 0.820, 0.165, 1.000);
@@ -756,6 +756,62 @@ input[type=range] {
         right: 0.75rem;
         top: 0.5rem;
     }
+
+
+/* Accessibility & responsive improvements */
+.pizza-card:focus,
+.pizza-card:focus-visible {
+    outline: 3px solid #ffd27a;
+    outline-offset: 3px;
+}
+
+.delete-item:focus,
+.delete-item:focus-visible {
+    outline: 2px solid #ffd27a;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+    .content {
+        flex-direction: column-reverse;
+    }
+
+    .sidebar {
+        width: 100%;
+        order: 2;
+    }
+
+    .main {
+        order: 1;
+        padding: 1rem !important;
+    }
+
+    .pizza-cards {
+        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        grid-gap: 1rem;
+    }
+
+    .pizza-cards > li {
+        height: 12rem;
+    }
+
+    .dialog {
+        width: 95%;
+        max-width: 700px;
+        margin: 1rem;
+    }
+
+    .dialog-title h2 {
+        font-size: 1.1rem;
+    }
+
+    .order-total {
+        position: sticky;
+        bottom: 0;
+        width: 100%;
+    }
+}
 
 @keyframes progressbar-slide {
     0% {

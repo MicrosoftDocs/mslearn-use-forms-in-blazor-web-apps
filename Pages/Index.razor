@@ -43,6 +43,15 @@
               <div class="cart-item">
                   <button type="button" @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item" aria-label="Remove item">x</button>
                   <div class="title">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
+                  @if (configuredPizza.Toppings != null && configuredPizza.Toppings.Count > 0)
+                  {
+                      <ul>
+                          @foreach (var pt in configuredPizza.Toppings)
+                          {
+                              <li>@pt.Topping?.Name</li>
+                          }
+                      </ul>
+                  }
                   <div class="item-price">
                       @configuredPizza.GetFormattedTotalPrice()
                   </div>

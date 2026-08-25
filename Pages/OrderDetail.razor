@@ -43,6 +43,16 @@
                               (£@pizza.GetFormattedTotalPrice())
                           </strong>
                       </p>
+
+                      @if (pizza.Toppings != null && pizza.Toppings.Count > 0)
+                      {
+                          <ul>
+                              @foreach (var pt in pizza.Toppings)
+                              {
+                                  <li>@pt.Topping?.Name</li>
+                              }
+                          </ul>
+                      }
                   }
                 </div>
             </div>

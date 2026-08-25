@@ -10,13 +10,15 @@
     {
       @foreach (var special in specials)
       {
-          <li @onclick="@(() => OrderState.ShowConfigurePizzaDialog(special))" style="background-image: url('@special.ImageUrl')">
-          <div class="pizza-info">
-          <span class="title">@special.Name</span>
-          @special.Description
-          <span class="price">@special.GetFormattedBasePrice()</span>
-          </div>
-        </li>
+          <li>
+            <button type="button" class="pizza-card" @onclick="@(() => OrderState.ShowConfigurePizzaDialog(special))" style="background-image: url('@special.ImageUrl')">
+              <div class="pizza-info">
+                <span class="title">@special.Name</span>
+                @special.Description
+                <span class="price">@special.GetFormattedBasePrice()</span>
+              </div>
+            </button>
+          </li>
       }
     }
   </ul>
@@ -39,7 +41,7 @@
             @foreach (var configuredPizza in order.Pizzas)
             {
               <div class="cart-item">
-                  <a @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item">x</a>
+                  <button type="button" @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item" aria-label="Remove item">x</button>
                   <div class="title">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
                   <div class="item-price">
                       @configuredPizza.GetFormattedTotalPrice()
@@ -56,7 +58,7 @@
     <div class="order-total @(order.Pizzas.Any() ? "" : "hidden")">
         Total:
         <span class="total-price">@order.GetFormattedTotalPrice()</span>
-        <a href="checkout" class="@(OrderState.Order.Pizzas.Count == 0 ? "btn btn-warning disabled" : "btn btn-warning")">
+        <a href="checkout" class="@(OrderState.Order.Pizzas.Count == 0 ? "btn btn-warning disabled" : "btn btn-warning")" aria-disabled="@(OrderState.Order.Pizzas.Count == 0 ? "true" : "false")" tabindex="@(OrderState.Order.Pizzas.Count == 0 ? -1 : 0)">
             Order >
         </a>
     </div>

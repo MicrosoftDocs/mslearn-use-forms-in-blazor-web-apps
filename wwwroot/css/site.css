@@ -161,6 +161,20 @@ form {
             transform: scale(1.02);
         }
 
+.pizza-card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.5rem;
+    padding: 0;
+    border: none;
+    box-shadow: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .pizza-info {
     border-radius: 0.5rem;
     top: 0;
